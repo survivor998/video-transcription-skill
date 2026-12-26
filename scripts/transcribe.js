@@ -1,7 +1,11 @@
 const fs = require('fs');
 const path = require('path');
 
-const API_KEY = process.env.DASHSCOPE_API_KEY || 'sk-sp-0ed1f1953259476f935d4cb835497ba5';
+const API_KEY = (process.env.DASHSCOPE_API_KEY || '').trim();
+if (!API_KEY) {
+    console.error('Missing DASHSCOPE_API_KEY environment variable.');
+    process.exit(1);
+}
 const BASE_URL = 'https://coding.dashscope.aliyuncs.com/v1';
 
 async function transcribe(imagePath, prompt) {
